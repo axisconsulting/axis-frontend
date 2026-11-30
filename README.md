@@ -4,7 +4,7 @@
 [![Contributors](https://img.shields.io/github/contributors/axisconsulting/axis-frontend.svg)](https://github.com/axisconsulting/axis-frontend)
 
 <!-- Please update this for visibility -->
-> Last updated: April 2026
+> Last updated: November 2026
 
 ## 📋 Table of Contents
 
@@ -23,6 +23,9 @@ Axis Consulting is a student-led pro-bono consultancy part of Simon Fraser Unive
 <!-- =========================== -->
 ## Folder Structure
 ```
+├── .github/
+│   ├── workflows/
+│   └── check-assets.yml
 ├── public/
 │   └── sitemap.xml
 ├── src/
@@ -46,6 +49,8 @@ Axis Consulting is a student-led pro-bono consultancy part of Simon Fraser Unive
 ├── tests/
 │   ├── demo/
 │   └── home.spec.ts
+|   └── images.spec.ts
+|   └── linkedin.spec.ts
 ├── .gitignore
 ├── bun.lock
 ├── eslint.config.js
@@ -123,6 +128,8 @@ bun run type-check   # Run TypeScript compiler without emitting files
 
 # Testing
 bun test:e2e     # Run Playwright end-to-end tests
+bun run test:images    # Every image on every page loads
+bun run test:linkedin   # Every linkedin link is a valid URL
 bun test:e2e:ui  # Run E2E tests with Playwright UI mode
 bun test:e2e:headed  # Run E2E tests in headed mode (visible browser)
 bunx test:trace  # view the error trace after running one of the above
