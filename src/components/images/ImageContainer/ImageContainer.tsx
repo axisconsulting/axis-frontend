@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type JSX } from "react";
+import { useMemo, useState, type JSX } from "react";
 import { MdArrowOutward } from "react-icons/md";
 import { Link } from "react-router-dom";
 
@@ -62,11 +62,6 @@ const ImageContainer = ({
    const src = useMemo(() => assetUrl(imagePath), [imagePath]);
    const ext = useMemo(() => getExt(imagePath), [imagePath]);
    const isWebm = ext === "webm";
-
-   // reset loader if the media changes
-   useEffect(() => {
-      setMediaState(ImageState.LOADING);
-   }, [src]);
 
    const visible = mediaState === ImageState.LOADED;
 

@@ -1,131 +1,100 @@
 // footer.styled.ts
 import styled from "styled-components";
-import { BREAKPOINTS } from "$styles/constants/breakpoints";
+import { Link } from "react-router-dom";
+import { up } from "$styles/constants/breakpoints";
 
 export const Wrapper = styled.footer`
-   padding-top: 5rem;
-`;
-
-export const TopNav = styled.nav`
-   padding-top: 5rem;
-   display: flex;
-   justify-content: space-between;
-
-   @media (min-width: ${BREAKPOINTS.LARGE}) {
-      padding-top: 8px;
-   }
-`;
-
-export const AddressDesktop = styled.div`
-   display: none;
-
-   @media (min-width: ${BREAKPOINTS.LARGE}) {
-      display: block;
-
-      h6 {
-         font-weight: 700;
-         margin: 0;
-         color: ${({ theme }) => theme.tokens.fg};
-         font-size: ${({ theme }) => theme.fontSizes.small};
-      }
-
-      .block {
-         display: flex;
-         flex-direction: column;
-         margin-top: 8px;
-         gap: 0.15rem;
-
-         h6 {
-            font-weight: 500;
-            color: ${({ theme }) => theme.tokens.footerText};
-         }
-      }
-   }
-`;
-
-export const RightCols = styled.div`
-   display: flex;
-   justify-content: space-between;
-   width: 100%;
-   height: auto;
-   gap: 2rem;
-
-   @media (min-width: ${BREAKPOINTS.LARGE}) {
-      justify-content: flex-end;
-      width: 50%;
-      gap: 1.5rem;
-   }
-`;
-
-export const LinkGroup = styled.div`
+   margin-top: 5rem;
+   padding: 3rem 0 2rem;
+   border-top: 1px solid ${({ theme }) => theme.tokens.border};
    display: flex;
    flex-direction: column;
-   gap: 0.5rem;
+   gap: 3rem;
 
-   h6 {
-      font-weight: 700;
-      margin: 0 0 0.25rem;
-      font-family: ${({ theme }) => theme.fonts.heading};
-      font-size: ${({ theme }) => theme.fontSizes.body};
-      color: ${({ theme }) => theme.tokens.fg};
-   }
-
-   a {
-      font-size: ${({ theme }) => theme.fontSizes.small};
-      color: ${({ theme }) => theme.tokens.fg};
-      transition: color 0.3s ease-in-out;
-
-      &:hover,
-      &:focus {
-         color: ${({ theme }) => theme.tokens.linkHover};
-      }
+   ${up("LARGE")} {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 4rem;
    }
 `;
 
-export const BottomBar = styled.div`
-   padding: 1rem 0;
+/* ---------- Left: logo, blurb, CTA, socials, legal ---------- */
+
+export const Brand = styled.div`
    display: flex;
-   flex-direction: column-reverse;
-   justify-content: space-between;
-   gap: 1rem;
+   flex-direction: column;
+   align-items: flex-start;
+   gap: 1.25rem;
 
-   @media (min-width: ${BREAKPOINTS.LARGE}) {
-      flex-direction: row;
-      gap: 0;
-      align-items: center;
+   ${up("LARGE")} {
+      max-width: 40%;
    }
+`;
 
-   .left {
-      color: ${({ theme }) => theme.tokens.link};
-      margin: 0;
-      font-weight: 600;
-      font-size: ${({ theme }) => theme.fontSizes.small};
+export const LogoLink = styled(Link)`
+   display: flex;
+   align-items: center;
+   gap: 0.75rem;
+   text-decoration: none;
+   font-family: ${({ theme }) => theme.fonts.heading};
+   font-size: ${({ theme }) => theme.fontSizes.h2};
+   font-weight: 700;
+   line-height: 1;
+`;
+
+export const LogoMark = styled.img`
+   height: 1.4em;
+   width: auto;
+`;
+
+export const LogoAccent = styled.span`
+   color: ${({ theme }) => theme.colors.accent};
+   transition: color 0.3s ease-in-out;
+
+   ${LogoLink}:hover &, ${LogoLink}:focus-visible & {
+      color: ${({ theme }) => theme.colors.text};
    }
+`;
+
+export const LogoText = styled.span`
+   color: ${({ theme }) => theme.colors.text};
+   transition: color 0.3s ease-in-out;
+
+   ${LogoLink}:hover &, ${LogoLink}:focus-visible & {
+      color: ${({ theme }) => theme.colors.accent};
+   }
+`;
+
+export const Blurb = styled.p`
+   margin: 0;
+   max-width: 32rem;
+   line-height: 1.6;
+   font-size: ${({ theme }) => theme.fontSizes.small};
+   color: ${({ theme }) => theme.tokens.fgMuted};
 `;
 
 export const Socials = styled.div`
    display: flex;
-   gap: 1rem;
-   width: 100%;
-   justify-content: flex-start;
-
-   @media (min-width: ${BREAKPOINTS.LARGE}) {
-      gap: 1%;
-      width: 50%;
-      justify-content: flex-end;
-   }
+   gap: 0.75rem;
 `;
 
 export const SocialLink = styled.a`
    display: inline-flex;
    align-items: center;
-   transition: color 0.25s ease-in-out, transform 0.2s ease;
+   justify-content: center;
+   width: 2.5rem;
+   height: 2.5rem;
+   border-radius: 50%;
+   background: ${({ theme }) => theme.tokens.surfaceHover};
    color: ${({ theme }) => theme.tokens.fg};
+   transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
 
    &:hover,
-   &:focus {
-      color: ${({ theme }) => theme.tokens.linkHover};
-      transform: translateY(-1px);
+   &:focus-visible {
+      background: ${({ theme }) => theme.tokens.link};
+      color: ${({ theme }) => theme.tokens.fg};
+      transform: translateY(-2px);
    }
 
    svg {
@@ -134,24 +103,56 @@ export const SocialLink = styled.a`
    }
 `;
 
-export const AddressMobile = styled.div`
-   display: block;
+export const Legal = styled.div`
+   display: flex;
+   flex-direction: column;
+   gap: 0.25rem;
 
-   @media (min-width: ${BREAKPOINTS.LARGE}) {
-      display: none;
+   p {
+      margin: 0;
+      font-size: ${({ theme }) => theme.fontSizes.small};
+      color: ${({ theme }) => theme.tokens.footerText};
+   }
+`;
+
+/* ---------- Right: link columns ---------- */
+
+export const LinkColumns = styled.nav`
+   display: grid;
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+   gap: 2.5rem 2rem;
+
+   ${up("MEDIUM")} {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
    }
 
-   .block {
-      display: flex;
-      flex-direction: column;
-      margin-top: 8px;
-      gap: 0.15rem;
+   ${up("LARGE")} {
+      grid-template-columns: repeat(3, minmax(9rem, auto));
+      gap: 4rem;
+   }
+`;
 
-      h6 {
-         color: ${({ theme }) => theme.tokens.footerText};
-         margin: 0;
-         font-weight: 500;
-         font-size: ${({ theme }) => theme.fontSizes.small};
+export const LinkGroup = styled.div`
+   display: flex;
+   flex-direction: column;
+   gap: 0.75rem;
+
+   h6 {
+      margin: 0 0 0.25rem;
+      font-weight: 700;
+      font-family: ${({ theme }) => theme.fonts.heading};
+      font-size: ${({ theme }) => theme.fontSizes.body};
+      color: ${({ theme }) => theme.tokens.link};
+   }
+
+   a {
+      font-size: ${({ theme }) => theme.fontSizes.small};
+      color: ${({ theme }) => theme.tokens.fg};
+      transition: color 0.3s ease-in-out;
+
+      &:hover,
+      &:focus-visible {
+         color: ${({ theme }) => theme.tokens.linkHover};
       }
    }
 `;

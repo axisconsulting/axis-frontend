@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import {
    Wrapper,
@@ -67,11 +67,6 @@ const ImageContent = ({
    const src = useMemo(() => assetUrl(imagePath), [imagePath]);
    const ext = useMemo(() => getExt(imagePath), [imagePath]);
    const isWebm = ext === "webm";
-
-   // show loader again if the media changes
-   useEffect(() => {
-      setMediaState(ImageState.LOADING);
-   }, [src]);
 
    const visible = mediaState === ImageState.LOADED;
 

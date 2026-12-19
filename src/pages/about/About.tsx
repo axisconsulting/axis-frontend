@@ -188,7 +188,13 @@ const TEAM_SECTIONS: TeamSectionData[] = [
       teamTitle: "Design",
       teamImgSrc: TEAM_MEMBERS_URLS.marketing_design_team,
    },
-   { id: "finance", title: "Finance", chipLabel: "Finance", people: FINANCE_TEAM, teamTitle: "Finance" },
+   { 
+      id: "finance", 
+      title: "Finance", 
+      chipLabel: "Finance", 
+      people: FINANCE_TEAM, 
+      teamTitle: "Finance",
+   },
    {
       id: "web-development",
       title: "Web Development",
