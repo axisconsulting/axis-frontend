@@ -10,6 +10,7 @@ import GetInvolved from "./pages/getInvolved/GetInvolved";
 import Clients from "./pages/clients/Clients";
 import Sponsors from "./pages/sponsors/Sponsors";
 import Resources from "./pages/resources/Resources";
+import Odyssey from "./pages/odyssey/Odyssey";
 import NotFound from "./pages/notFound/NotFound";
 //import RevolveEvent from "./pages/revolveEvent/RevolveEvent";
 
@@ -47,6 +48,10 @@ export const routes: RouteObject[] = [
          {
             path: stripLeadingSlash(ROUTES.RESOURCES),
             element: <Resources />,
+         },
+         {
+            path: stripLeadingSlash(ROUTES.ODYSSEY),
+            element: <Odyssey />,
          },
          /*
          {

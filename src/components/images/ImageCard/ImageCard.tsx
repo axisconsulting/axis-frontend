@@ -1,5 +1,5 @@
 // src/components/images/ImageCard/ImageCard.tsx
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { MdArrowOutward } from "react-icons/md";
 import { Link } from "react-router-dom";
 
@@ -62,11 +62,6 @@ const ImageCard = (props: ImageCardProps) => {
    // If the image is local
    const isLocal = img.startsWith("/");
    const src = isLocal ? img : assetUrl(img);
-
-   // When the image path changes, we want the loader again.
-   useEffect(() => {
-      setImageState(ImageState.LOADING);
-   }, [img]);
 
    // Overlay content by variant (no ternaries needed)
    let overlayBlock: React.ReactNode = null;

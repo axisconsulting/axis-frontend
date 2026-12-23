@@ -2,6 +2,7 @@ import styled from "styled-components";
 import { up } from "$styles/constants/breakpoints";
 
 export const SponsorsListSection = styled.section`
+   width: 100%;
    display: flex;
    flex-direction: column;
    gap: 5rem;

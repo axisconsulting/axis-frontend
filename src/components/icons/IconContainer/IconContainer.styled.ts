@@ -33,6 +33,7 @@ export const Inner = styled.div<{ clickable?: boolean }>`
 
 export const IconWrapper = styled.div`
    width: 5vh;
+   flex-shrink: 0; /* keep the icon size when the text wraps */
    display: flex;
    align-items: center;
    justify-content: center;
@@ -40,6 +41,12 @@ export const IconWrapper = styled.div`
    svg {
       color: ${({ theme }) => theme.tokens.link};
    }
+`;
+
+export const SubtextEl = styled.p`
+   margin: 0.25rem 0 0;
+   font-size: ${({ theme }) => theme.fontSizes.small};
+   color: ${({ theme }) => theme.tokens.fgMuted};
 `;
 
 export const TextEl = styled.h3`

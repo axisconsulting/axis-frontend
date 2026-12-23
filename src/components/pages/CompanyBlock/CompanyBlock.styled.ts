@@ -5,6 +5,8 @@ import { withAlpha } from "$styles/colors";
 
 export const BlockWrapper = styled.section`
    width: 100%;
+   max-width: 82rem; /* stop the logo and text drifting apart on wide screens */
+   margin: 0 auto;
 `;
 
 export const BlockInner = styled.div`
@@ -54,9 +56,9 @@ export const ImageWrapper = styled.div`
 
    ${up("LARGE")} {
       /* Don’t let image area take half the page on desktop */
-      width: min(44%, 520px);
+      width: min(44%, 32.5rem);
       margin-bottom: 0;
-      height: clamp(140px, 10vw, 220px);
+      height: clamp(8.75rem, 10vw, 13.75rem);
    }
 `;
 

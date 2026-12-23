@@ -1,6 +1,12 @@
 // About.styled.ts
 import styled, { css } from "styled-components";
 import { up } from "$styles/constants/breakpoints";
+import {
+   BgImage,
+   CardInner,
+   ImgFrame,
+   OverlayProfile,
+} from "$components/images/ImageCard/ImageCard.styled";
 
 export const PageWrapper = styled.div`
    width: 90%;
@@ -16,7 +22,7 @@ export const PageWrapper = styled.div`
 
    ${up("LARGE")} {
       width: 70%;
-      gap: 10rem;
+      gap: 6rem;
    }
 `;
 
@@ -32,6 +38,13 @@ export const ValuesRow = styled.div`
       min-width: 0; /* prevent overflow from long text */
    }
 
+   /* Taller cards on tablets so the photos aren't cropped through people's heads */
+   ${up("MEDIUM")} {
+      ${ImgFrame} {
+         height: 34rem;
+      }
+   }
+
    ${up("LARGE")} {
       flex-direction: row;
 
@@ -40,6 +53,13 @@ export const ValuesRow = styled.div`
          flex: 1 1 0;
       }
    }
+`;
+
+/* Hero cards with the Odyssey link directly below */
+export const ValuesSection = styled.section`
+   display: flex;
+   flex-direction: column;
+   gap: 1rem;
 `;
 
 export const TeamSection = styled.section`
@@ -79,6 +99,7 @@ export const ScrollContainer = styled.div<{ $center?: boolean }>`
          : css`
               /* For long rows: enable horizontal scroll */
               overflow-x: auto;
+              scroll-snap-type: x proximity;
               -webkit-overflow-scrolling: touch;
            `}
 
@@ -96,29 +117,58 @@ export const ScrollContainer = styled.div<{ $center?: boolean }>`
    }
 `;
 
+/**
+ * Cards are sized so a whole number of them fills the row (1 / 2 / 3 per view).
+ * This keeps every row centered under its heading, with no card cut off at rest.
+ */
 export const CardsTrack = styled.div<{ $center?: boolean }>`
+   --cards-per-view: 1;
+   --cards-gap: 1rem;
+
    display: flex;
    flex-direction: row;
-   gap: 1rem;
+   gap: var(--cards-gap);
+   width: 100%;
    padding-bottom: 1rem;
 
-   ${({ $center }) =>
-      $center
-         ? css`
-              /* Center mode:
-                 Let the row take full width of the container
-                 and center its children. No "max-content" clamp.
-              */
-              width: 100%;
-              justify-content: center;
-              flex-wrap: wrap; /* optional: wrap on really tiny screens */
-           `
-         : css`
-              /* Scroll mode:
-                 Shrink-wrap to content so it can overflow horizontally.
-              */
-              width: max-content;
-              justify-content: flex-start;
-              flex-wrap: nowrap;
-           `}
+   /* Short rows are centered; long rows overflow and scroll horizontally */
+   justify-content: ${({ $center }) => ($center ? "center" : "flex-start")};
+   flex-wrap: ${({ $center }) => ($center ? "wrap" : "nowrap")};
+
+   ${up("MEDIUM")} {
+      --cards-per-view: 2;
+   }
+
+   ${up("LARGE")} {
+      --cards-per-view: 3;
+   }
+
+   & > * {
+      flex: 0 0
+         calc((100% - (var(--cards-per-view) - 1) * var(--cards-gap)) / var(--cards-per-view));
+      min-width: 0;
+      scroll-snap-align: start;
+   }
+
+   /* Let the photo fill its card instead of using ImageCard's own widths */
+   ${CardInner}, ${ImgFrame} {
+      display: block;
+      width: 100%;
+   }
+
+   ${BgImage} {
+      width: 100%;
+      object-fit: cover;
+   }
+
+   /* Never split a name in the middle of a word; shrink it to fit narrower cards */
+   ${OverlayProfile} h2 {
+      word-break: normal;
+      overflow-wrap: break-word;
+      hyphens: manual;
+
+      ${up("LARGE")} {
+         font-size: clamp(1.25rem, 3.85vw - 1.2rem, 2.25rem);
+      }
+   }
 `;

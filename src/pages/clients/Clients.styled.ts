@@ -3,6 +3,7 @@ import styled from "styled-components";
 import { up } from "$styles/constants/breakpoints";
 
 export const ClientsListSection = styled.section`
+   width: 100%;
    display: flex;
    flex-direction: column;
    gap: 5rem;

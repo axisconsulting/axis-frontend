@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type JSX } from "react";
+import { useMemo, useState, type JSX } from "react";
 import { MdArrowOutward } from "react-icons/md";
 import { Link } from "react-router-dom";
 
@@ -22,7 +22,7 @@ import { assetUrl } from "$constants/image-utils/assets";
 export interface ImageContainerProps {
    Header: string;
    Body: string | JSX.Element;
-   CTA: string;
+   CTA?: string; // leave out for cards that are information only
 
    /** R2 path only, e.g. "home-page/Visier.webp" or "home-page/Visier.webm" */
    Image: string;
@@ -58,15 +58,11 @@ const ImageContainer = ({
    const [mediaState, setMediaState] = useState<ImageState>(ImageState.LOADING);
 
    const hasLink = Boolean((clickTo ?? "").trim().length);
+   const isInternal = (clickTo ?? "").startsWith("/"); // pages on our own site open in the same tab
 
    const src = useMemo(() => assetUrl(imagePath), [imagePath]);
    const ext = useMemo(() => getExt(imagePath), [imagePath]);
    const isWebm = ext === "webm";
-
-   // reset loader if the media changes
-   useEffect(() => {
-      setMediaState(ImageState.LOADING);
-   }, [src]);
 
    const visible = mediaState === ImageState.LOADED;
 
@@ -83,7 +79,7 @@ const ImageContainer = ({
       if (!hasLink) return <span aria-disabled="true">{content}</span>;
 
       return (
-         <Link target="_blank" to={clickTo ? clickTo : ""}>
+         <Link target={isInternal ? undefined : "_blank"} to={clickTo ? clickTo : ""}>
             {content}
          </Link>
       );
@@ -94,7 +90,7 @@ const ImageContainer = ({
          <Overlay>
             <Heading>{Header}</Heading>
             <BodyText>{Body}</BodyText>
-            {renderCTA()}
+            {CTA && renderCTA()}
          </Overlay>
 
          <MediaBox>

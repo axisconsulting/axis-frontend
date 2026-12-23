@@ -44,7 +44,7 @@ const Clients: FC = () => {
                imageSrc={CLIENT_LOGOS_BY_KEY.teck.logoSrc}
                imageLink={CLIENT_LOGOS_BY_KEY.teck.website}
                altText={CLIENT_LOGOS_BY_KEY.teck.name}
-               imageWidth="200px"
+               imageWidth="12.5rem"
             />
 
             <CompanyBlock

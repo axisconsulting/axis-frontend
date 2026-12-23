@@ -85,7 +85,7 @@ export const FAQIcon = styled.span<{ $open: boolean }>`
 `;
 
 export const FAQAnswerWrapper = styled.div<{ $open: boolean }>`
-   max-height: ${({ $open }) => ($open ? "500px" : "0")};
+   max-height: ${({ $open }) => ($open ? "31.25rem" : "0")};
    overflow: hidden;
    transition: max-height 0.25s ease-out;
    border-top: 1px solid ${({ theme }) => theme.tokens.border};

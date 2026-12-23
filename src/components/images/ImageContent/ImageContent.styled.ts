@@ -58,9 +58,9 @@ export const BgVideo = styled.video<{ $visible?: boolean }>`
 
 export const Overlay = styled.div`
    position: absolute;
-   top: 25%;
-   left: 0;
-   width: 100%;
+   inset: 0;
+   display: flex;
+   align-items: center;
    z-index: 2;
 `;
 

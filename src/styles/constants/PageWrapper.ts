@@ -13,6 +13,6 @@ export const PageWrapper = styled.main`
 
    ${up("LARGE")} {
       width: 70%;
-      gap: 10rem;
+      gap: 6rem;
    }
 `;
