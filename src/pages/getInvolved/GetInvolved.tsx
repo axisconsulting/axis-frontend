@@ -4,7 +4,14 @@ import { AiOutlineTeam } from "react-icons/ai";
 
 import Title from "$components/Title/Title";
 import { PageWrapper } from "$styles/constants/PageWrapper";
-import { CalloutWrapper, GridSection, LinksGrid, TestimonialWrapper } from "./GetInvolved.styled";
+import {
+   CalloutWrapper,
+   GridSection,
+   JoinTeamBanner,
+   LinksGrid,
+   Section,
+   TestimonialWrapper,
+} from "./GetInvolved.styled";
 import Icon from "$components/icons/IconContainer/IconContainer";
 import ImageContent from "$components/images/ImageContent/ImageContent";
 import { AXIS_LINKS, EVENT_LINKS, RECRUITMENT } from "$constants/links";
@@ -13,6 +20,7 @@ import TestimonialsCarousel from "$components/testimonials/TestimonialsCarousel/
 import FAQSection from "$components/pages/FAQSection/FAQSection";
 import { GET_INVOLVED_URLS } from "$constants/pages/get-involved";
 import { CONFIG_STRINGS, HIRING_CONFIG } from "$constants/config";
+import { ROUTES } from "$constants/routes";
 
 const GetInvolved: FC = () => {
    return (
@@ -23,7 +31,7 @@ const GetInvolved: FC = () => {
          />
 
          <CalloutWrapper>
-            <ImageContent
+            <JoinTeamBanner
                Header="Join our Team!"
                Body="Become a member of Axis Consulting and contribute to meaningful projects while developing your skills today"
                ButtonText={CONFIG_STRINGS.HIRING_MSG}
@@ -49,29 +57,35 @@ const GetInvolved: FC = () => {
             )}
          </CalloutWrapper>
 
-         <GridSection>
-            <ImageContainer
-               Header="Odyssey Mentorship Program"
-               Body="Tailored Mentorship, Industry Foundations, Professional Connections, and Real-World Experience"
-               CTA={CONFIG_STRINGS.ODYSSEY_REGISTRATION_MSG}
-               Image={GET_INVOLVED_URLS.odyssey_card}
-               clickTo={EVENT_LINKS.ODYSSEY}
-               loading="lazy"
-            />
+         <Section>
+            <h2>Our Programs</h2>
+            <GridSection>
+               <ImageContainer
+                  Header="Odyssey Mentorship Program"
+                  Body="Tailored Mentorship, Industry Foundations, Professional Connections, and Real-World Experience"
+                  CTA="Learn more about the program"
+                  Image={GET_INVOLVED_URLS.odyssey_card}
+                  clickTo={ROUTES.ODYSSEY}
+                  loading="lazy"
+               />
 
-            <ImageContainer
-               Header="Revolve"
-               Body="Consulting Conference that brings students and industry leaders together for panels, workshops, and networking"
-               CTA={CONFIG_STRINGS.REVOLVE_REGISTRATION_MSG}
-               Image={GET_INVOLVED_URLS.revolve_card}
-               clickTo={EVENT_LINKS.REVOLVE}
-               loading="lazy"
-            />
-         </GridSection>
+               <ImageContainer
+                  Header="Revolve"
+                  Body="Consulting Conference that brings students and industry leaders together for panels, workshops, and networking"
+                  CTA={CONFIG_STRINGS.REVOLVE_REGISTRATION_MSG}
+                  Image={GET_INVOLVED_URLS.revolve_card}
+                  clickTo={EVENT_LINKS.REVOLVE}
+                  loading="lazy"
+               />
+            </GridSection>
+         </Section>
 
-         <TestimonialWrapper>
-            <TestimonialsCarousel autoPlay intervalMs={9000} />
-         </TestimonialWrapper>
+         <Section>
+            <h2>Hear From Our Previous Consultants and Members</h2>
+            <TestimonialWrapper>
+               <TestimonialsCarousel autoPlay intervalMs={9000} />
+            </TestimonialWrapper>
+         </Section>
 
          <CalloutWrapper>
             <ImageContent

@@ -70,19 +70,19 @@ export const LogoImgWrap = styled.div`
    align-items: center;
    justify-content: center;
 
-   height: 48px;
+   height: 3rem;
 
    /* Keep the loader/placeholder clipped to the same rounded shape */
    border-radius: 12px;
    overflow: hidden;
 
    ${up("LARGE")} {
-      height: 96px;
+      height: 6rem;
    }
 `;
 
 export const LogoImg = styled.img<{ $loaded: boolean }>`
-   height: 48px;
+   height: 3rem;
 
    border-radius: 12px;
    width: auto;
@@ -94,7 +94,7 @@ export const LogoImg = styled.img<{ $loaded: boolean }>`
    transition: opacity 160ms ease;
 
    ${up("LARGE")} {
-      height: 96px;
+      height: 6rem;
    }
 `;
 
@@ -108,7 +108,7 @@ const fadeBase = css`
    position: absolute;
    top: 0;
    bottom: 0;
-   width: 72px;
+   width: 4.5rem;
    z-index: 2;
 `;
 

@@ -11,10 +11,11 @@ import {
    SlideContainer,
    Controls,
 } from "./TestimonialsCarousel.styled";
-import { TESTIMONIALS } from "$constants/testimonials";
+import { TESTIMONIALS, type TestimonialEntry } from "$constants/testimonials";
 import Testimonial from "../Testimonial/Testimonial";
 
 type TestimonialsCarouselProps = {
+   testimonials?: TestimonialEntry[];
    autoPlay?: boolean;
    intervalMs?: number;
    className?: string;
@@ -23,6 +24,7 @@ type TestimonialsCarouselProps = {
 type SlideDirection = "left" | "right";
 
 const TestimonialsCarousel: FC<TestimonialsCarouselProps> = ({
+   testimonials = TESTIMONIALS,
    autoPlay = false,
    intervalMs = 8000,
    className,
@@ -30,7 +32,7 @@ const TestimonialsCarousel: FC<TestimonialsCarouselProps> = ({
    const [currentIndex, setCurrentIndex] = useState(0);
    const [direction, setDirection] = useState<SlideDirection>("right");
 
-   const count = TESTIMONIALS.length;
+   const count = testimonials.length;
 
    const goTo = (index: number, dir: SlideDirection) => {
       if (count === 0) return;
@@ -55,7 +57,7 @@ const TestimonialsCarousel: FC<TestimonialsCarouselProps> = ({
 
    if (count === 0) return null;
 
-   const active = TESTIMONIALS[currentIndex];
+   const active = testimonials[currentIndex];
 
    return (
       <CarouselWrapper className={className}>
@@ -77,7 +79,7 @@ const TestimonialsCarousel: FC<TestimonialsCarouselProps> = ({
                </ControlsRow>
 
                <DotsRow aria-label="Testimonial pagination">
-                  {TESTIMONIALS.map((_, idx) => (
+                  {testimonials.map((_, idx) => (
                      <Dot
                         key={idx}
                         $active={idx === currentIndex}

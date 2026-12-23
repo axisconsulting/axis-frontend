@@ -6,5 +6,6 @@ export const ROUTES = {
    CLIENTS: "/clients",
    SPONSORS: "/sponsors",
    RESOURCES: "/resources",
+   ODYSSEY: "/odyssey",
    REVOLVE_EVENT: "/revolve",
 } as const;

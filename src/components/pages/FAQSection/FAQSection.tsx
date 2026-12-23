@@ -33,7 +33,7 @@ const FAQ_ITEMS: FAQItem[] = [
    {
       question: "What's next?",
       answer:
-         "We are currently hiring additional talents to join our roster. Meanwhile, we are running our first mentorship program, Odyssey. Stay tuned for updates on our upcoming firm tours, and our biggest event of the year - Revolve.",
+         "We are currently running our second mentorship program, Odyssey. Stay tuned for updates on our upcoming firm tours, and our biggest event of the year - Revolve.",
    },
 ];
 

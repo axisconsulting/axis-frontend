@@ -1,7 +1,9 @@
 // src/components/About/About.tsx
+import { MdOutlinePeopleAlt } from "react-icons/md";
 import {
    PageWrapper,
    ValuesRow,
+   ValuesSection,
    TeamSection,
    TeamSectionHeaderRow,
    TeamRowOuter,
@@ -11,6 +13,7 @@ import {
 
 import Title from "$components/Title/Title";
 import ImageCard from "$components/images/ImageCard/ImageCard";
+import Icon from "$components/icons/IconContainer/IconContainer";
 
 // Consulting teams handled in constants/pages/about.ts
 import {
@@ -28,6 +31,7 @@ import {
    type Member,
 } from "$constants/members";
 import { FAKE_URL } from "$constants/utils";
+import { ROUTES } from "$constants/routes";
 import { TEAM_MEMBERS_URLS } from "$constants/image-utils/image-urls";
 import { consultingTeams, featureBlocks } from "$constants/pages/about";
 
@@ -91,22 +95,29 @@ export default function About() {
          {/* Intro block */}
          <Title
             Header="Who We Are"
-            Body="Discover more about our values, mission and vision for Axis Consulting. Meet the current team and some of our 212 alumni since 2012"
+            Body="Discover more about our values, mission and vision for Axis Consulting. Meet the current team and some of our 268 alumni since 2012"
          />
 
          {/* Top hero cards: Values / Mission / Vision */}
-         <ValuesRow>
-            {featureBlocks.map((block, i) => (
-               <ImageCard
-                  key={i}
-                  variant="feature"
-                  header={block.header}
-                  body={block.body}
-                  img={block.img}
-                  loading="lazy"
-               />
-            ))}
-         </ValuesRow>
+         <ValuesSection>
+            <ValuesRow>
+               {featureBlocks.map((block, i) => (
+                  <ImageCard
+                     key={i}
+                     variant="feature"
+                     header={block.header}
+                     body={block.body}
+                     img={block.img}
+                     loading="lazy"
+                  />
+               ))}
+            </ValuesRow>
+            <Icon
+               Icon={MdOutlinePeopleAlt}
+               Text="Explore our Odyssey Mentorship Program"
+               clickTo={ROUTES.ODYSSEY}
+            />
+         </ValuesSection>
 
          {/* Managing Directors */}
          <TeamSection>

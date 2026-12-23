@@ -4,12 +4,8 @@ export type TestimonialEntry = {
    role: string;
 };
 
+// Newest first. Add new testimonials at the top of their year.
 export const TESTIMONIALS: TestimonialEntry[] = [
-   {
-      quote: "Overall, my experience with Axis has provided countless opportunities to improve and build new skills that are transferable and applicable both academically and professionally.",
-      author: "Lawrence Zhu",
-      role: "2023/2024 Executive Director of Consulting",
-   },
    {
       quote: "As a Strategy Analyst at Axis, I broadened my knowledge of major Canadian sectors by conducting in-depth research for our industry reports. For anyone looking to sharpen their professional skills, Axis is the place to start.",
       author: "Angela Lim",
@@ -44,6 +40,11 @@ export const TESTIMONIALS: TestimonialEntry[] = [
       quote: "The collaborative environment allowed me to contribute to high-impact projects while building genuine friendships. It's a unique space where intellectual stimulation meets a supportive community of diverse and talented perspectives.",
       author: "Kaia Do",
       role: "2024/2025 Consultant",
+   },
+   {
+      quote: "Overall, my experience with Axis has provided countless opportunities to improve and build new skills that are transferable and applicable both academically and professionally.",
+      author: "Lawrence Zhu",
+      role: "2023/2024 Executive Director of Consulting",
    },
    {
       quote: "Axis pushed me outside my comfort zone - learning how to work with others, managing a team to meet client expectations, and delivering high quality research under a time constraint. I owe it to Axis for a lot of the learning and growth I've had!",

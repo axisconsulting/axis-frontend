@@ -20,6 +20,11 @@ export const GlobalStyle = createGlobalStyle`
   *, *::before, *::after { box-sizing: border-box; }
   html, body, #root { height: 100%; }
 
+  /* Grow text and spacing on very large screens (4K): 100% at 2560px, 200% at 3840px */
+  @media (min-width: 2560px) {
+    html { font-size: calc(100% + (100vw - 2560px) * 0.0125); }
+  }
+
   body {
     margin: 0;
     background: var(--color-bg);
